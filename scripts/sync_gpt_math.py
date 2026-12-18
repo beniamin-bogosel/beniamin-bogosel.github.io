@@ -28,7 +28,8 @@ def result_link(cell: str, *, pdf: bool = False) -> str:
     match = LINK.search(cell)
     if not match:
         raise ValueError(f"Missing Markdown link in table cell: {cell!r}")
-    base = f"{REPOSITORY}/{'raw/refs/heads' if pdf else 'tree'}/{BRANCH}/"
+    view = "blob" if Path(urlsplit(match[2]).path).suffix else "tree"
+    base = f"{REPOSITORY}/{'raw/refs/heads' if pdf else view}/{BRANCH}/"
     url = urljoin(base, match[2])
     if pdf:
         url = url.replace(f"{REPOSITORY}/blob/{BRANCH}/", base, 1)
@@ -64,7 +65,9 @@ def parse_results(markdown: str) -> list[dict[str, str]]:
                 "pdf": result_link(paper, pdf=True),
                 "repository": result_link(references) if LINK.search(references) else "",
             }
-            if references and not result["repository"]:
+            if result["repository"]:
+                result["repository_label"] = LINK.sub(r"\1", references)
+            elif references:
                 result["references_note"] = references
             results.append(result)
         if not results:
@@ -92,6 +95,7 @@ def merge_results(results: list[dict[str, str]], existing: list[dict]) -> list[d
             "year": str(datetime.now(timezone.utc).year),
         }
         entry.pop("references_note", None)
+        entry.pop("repository_label", None)
         entry.update(result)
         merged.append(entry)
     return merged

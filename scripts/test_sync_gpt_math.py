@@ -84,9 +84,19 @@ class SyncTests(unittest.TestCase):
         merged = merge_results(parse_results(table), existing)
         self.assertEqual(merged[0]["repository"], "")
         self.assertEqual(merged[0]["references_note"], "Details in the PDF")
+        self.assertNotIn("repository_label", merged[0])
         self.assertEqual(merged[0]["abstract"], "Keep this abstract")
         restored = merge_results(parse_results(TABLE), merged)
         self.assertEqual(restored, existing)
+
+    def test_supporting_file_and_directory_links(self):
+        table = TABLE + SECOND.replace(
+            "[Result directory](Results/Second)",
+            "[Python checker](Results/Second/check.py) for Section 7 and Appendix A")
+        directory, checker = parse_results(table)
+        self.assertTrue(directory["repository"].endswith("/tree/master/Results/First"))
+        self.assertTrue(checker["repository"].endswith("/blob/master/Results/Second/check.py"))
+        self.assertEqual(checker["repository_label"], "Python checker for Section 7 and Appendix A")
 
     def test_empty_reference_cell_is_allowed(self):
         result = parse_results(TABLE.replace("[Result directory](Results/First)", ""))[0]
