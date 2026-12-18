@@ -34,5 +34,14 @@
     "repository": "https://github.com/beniamin-bogosel/GPT_Math/tree/master/Results/StrongCriticality",
     "repository_label": "Interval checker and verification log",
     "abstract": "For a finite extremal diameter set $X$ in three dimensions, let $a(X)$ be the minimum surface area among Meissner polyhedra based on $X$. Liu's fixed-site theorem gives $a(Y)\\le a(X)$ for extremal $Y\\subseteq X$. We characterize equality. All sites of $X\\setminus Y$ must be marks on arcs retained in a single optimal completion of $Y$, and this condition suffices. It follows that an area-minimizing Meissner polyhedron has a unique strongly critical generator. In any generating set of such a body the sites with at least three diametric neighbors recover that generator. We explain Liu's local comparison and give two alternative proofs, one by comparing section volumes with a verified interval estimate, the other by a diameter test and hand estimates for centered slopes."
+  },
+  {
+    "author": "Beniamin Bogosel",
+    "year": "2026",
+    "title": "The Blaschke–Lebesgue problem in three dimensions",
+    "pdf": "https://github.com/beniamin-bogosel/GPT_Math/raw/refs/heads/master/Results/BL3D_developed/Blaschke_Lebesgue3D.pdf",
+    "repository": "https://github.com/beniamin-bogosel/GPT_Math/tree/master/Results/BL3D_developed/source/figures",
+    "repository_label": "Geometric exposition of Mingchang Liu's proof with figures",
+    "abstract": "We give a geometric exposition of Mingchang Liu's proof that the two Meissner tetrahedra are, up to congruence, the only convex bodies of constant width one in three dimensions that minimize volume. The minimum is $$ \\frac{2\\pi}{3}-\\frac{\\pi\\sqrt{3}}{4}\\arccos\\!\\left(\\frac13\\right). $$ The proof separates two questions. For a body containing a regular tetrahedron of side one, a comparison of opposite boundary patches determines the completions of least volume. To show that every minimizer contains such a tetrahedron, the proof uses the first variation of volume to study how pressure is distributed among the endpoints of diameters. We also give a quantitative stability estimate for bodies containing a fixed regular tetrahedron and explain how to apply it when the four vertices lie close to the body."
   }
 ]
